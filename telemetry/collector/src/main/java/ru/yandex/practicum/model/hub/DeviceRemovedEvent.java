@@ -8,7 +8,7 @@ import lombok.ToString;
 @Getter
 @Setter
 @ToString(callSuper = true)
-public class DeviceRemovedEvent extends HubEvent{
+public class DeviceRemovedEvent extends HubEvent {
 
     @NotBlank
     String id;
