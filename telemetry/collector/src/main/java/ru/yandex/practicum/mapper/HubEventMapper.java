@@ -1,5 +1,6 @@
 package ru.yandex.practicum.mapper;
 
+import lombok.experimental.UtilityClass;
 import org.apache.avro.specific.SpecificRecordBase;
 import ru.yandex.practicum.kafka.telemetry.event.*;
 import ru.yandex.practicum.model.hub.*;
@@ -8,6 +9,7 @@ import ru.yandex.practicum.model.hub.DeviceActionType;
 
 import java.util.Objects;
 
+@UtilityClass
 public class HubEventMapper {
 
     public static HubEventAvro toHubEventAvro(HubEvent hubEvent) {

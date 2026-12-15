@@ -1,10 +1,11 @@
 package ru.yandex.practicum.mapper;
 
+import lombok.experimental.UtilityClass;
 import org.apache.avro.specific.SpecificRecordBase;
 import ru.yandex.practicum.kafka.telemetry.event.*;
 import ru.yandex.practicum.model.sensor.*;
 
-
+@UtilityClass
 public class SensorEventMapper {
 
     public static SensorEventAvro toSensorEventAvro(SensorEvent sensorEvent) {

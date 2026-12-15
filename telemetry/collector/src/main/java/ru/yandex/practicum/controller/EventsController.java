@@ -1,7 +1,8 @@
 package ru.yandex.practicum.controller;
 
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import ru.yandex.practicum.model.hub.HubEvent;
@@ -10,17 +11,13 @@ import ru.yandex.practicum.service.HubService;
 import ru.yandex.practicum.service.SensorService;
 
 
+@Slf4j
 @RestController
 @RequestMapping("/events")
+@RequiredArgsConstructor
 public class EventsController {
     private final HubService hubService;
     private final SensorService sensorService;
-
-    @Autowired
-    public EventsController(HubService hubService, SensorService sensorService) {
-        this.hubService = hubService;
-        this.sensorService = sensorService;
-    }
 
     @PostMapping("/sensors")
     @ResponseStatus(HttpStatus.OK)
