@@ -7,6 +7,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
 import lombok.Getter;
 
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 
 import java.time.Instant;
@@ -27,6 +28,7 @@ import java.time.Instant;
         @JsonSubTypes.Type(value = TemperatureSensorEvent.class, name = "TEMPERATURE_SENSOR_EVENT")
 })
 @Getter
+@Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public abstract class SensorEvent {
 
