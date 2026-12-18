@@ -4,18 +4,18 @@ kafka:
     bootstrap-servers: localhost:9092
     hub-events-topic: telemetry.hubs.v1
     snapshot-consumer:
-      attempt-timeout: '500'
-      group-id: snapshot-analyzer-group
+      attempt-timeout: '100'
+      group-id: snapshot-analyzer-group-v2
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       client-id: snapshot-consumer-1
-      value-deserializer: ru.yandex.practicum.avro.SensorSnapshotDeserializer
+      value-deserializer: ru.yandex.practicum.serializer.SensorsSnapshotDeserializer
       auto-commit: false
     hub-consumer:
-      attempt-timeout: '2000'
+      attempt-timeout: '100'
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       client-id: hub-consumer-1
-      value-deserializer: ru.yandex.practicum.avro.HubEventDeserializer
-      group-id: hub-analyzer-group
+      value-deserializer: ru.yandex.practicum.serializer.HubEventDeserializer
+      group-id: hub-analyzer-group-v2
       auto-commit: false
 spring:
   datasource:
