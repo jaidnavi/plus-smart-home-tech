@@ -49,7 +49,13 @@ public class SnapshotProcessor implements Runnable {
                         log.error("Ошибка во время обработки снимка состояния ", e);
                     }
                 }
-                consumer.commitAsync();
+                if (!currentOffsets.isEmpty()) {
+                    consumer.commitAsync(currentOffsets, (offsets, exception) -> {
+                        if (exception != null) {
+                            log.warn("Ошибка во время фиксации оффсетов: {}", offsets, exception);
+                        }
+                    });
+                }
             }
 
         } catch (WakeupException ignores) {
@@ -58,7 +64,9 @@ public class SnapshotProcessor implements Runnable {
             log.error("Ошибка во время обработки снимка состояния ", e);
         } finally {
             try {
-                consumer.commitSync(currentOffsets);
+                if (!currentOffsets.isEmpty()) {
+                    consumer.commitSync(currentOffsets);
+                }
             } finally {
                 log.info("Закрываем консьюмер");
                 consumer.close();

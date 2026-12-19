@@ -50,6 +50,21 @@ public class ScenarioAddedEventHandler implements HubEventHandler {
                     return scenarioRepository.save(newScenario);
                 });
 
+        // Запоминаем ID старых условий и действий для последующей очистки таблиц
+        List<Long> oldConditionIds = scenario.getConditions().stream()
+                .map(sc -> sc.getCondition().getId())
+                .toList();
+        List<Long> oldActionIds = scenario.getActions().stream()
+                .map(sa -> sa.getAction().getId())
+                .toList();
+
+        // Очищаем коллекции и принудительно сбрасываем DELETE в БД до вставки новых связей
+        if (!scenario.getConditions().isEmpty() || !scenario.getActions().isEmpty()) {
+            scenario.getConditions().clear();
+            scenario.getActions().clear();
+            scenarioRepository.flush();
+        }
+
         List<ScenarioCondition> conditions = scenarioEvent.getConditions().stream()
                 .map(condAvro -> {
                     Condition savedCondition = conditionRepository.save(ScenarioConditionAvroMap.toCondition(condAvro));
@@ -65,7 +80,7 @@ public class ScenarioAddedEventHandler implements HubEventHandler {
                             .condition(savedCondition)
                             .build();
                 })
-                .collect(Collectors.toList());
+                .toList();
 
         List<ScenarioAction> actions = scenarioEvent.getActions().stream()
                 .map(actAvro -> {
@@ -82,16 +97,22 @@ public class ScenarioAddedEventHandler implements HubEventHandler {
                             .action(savedAction)
                             .build();
                 })
-                .collect(Collectors.toList());
+                .toList();
 
-        scenario.getConditions().clear();
         scenario.getConditions().addAll(conditions);
-
-        scenario.getActions().clear();
         scenario.getActions().addAll(actions);
 
         scenarioRepository.save(scenario);
-        log.info("Scenario saved: {}", scenario);
+
+        // Удаляем старые неиспользуемые записи из таблиц conditions и actions
+        if (!oldConditionIds.isEmpty()) {
+            conditionRepository.deleteAllById(oldConditionIds);
+        }
+        if (!oldActionIds.isEmpty()) {
+            actionRepository.deleteAllById(oldActionIds);
+        }
+
+        log.info("Scenario saved: {}", scenario.getName());
     }
 
     private void validateSensors(Collection<ScenarioConditionAvro> conditions, Collection<DeviceActionAvro> actions, String hubId) {

@@ -1,6 +1,5 @@
 package ru.yandex.practicum.service;
 
-import io.grpc.StatusRuntimeException;
 import lombok.extern.slf4j.Slf4j;
 import net.devh.boot.grpc.client.inject.GrpcClient;
 import org.springframework.stereotype.Service;
@@ -66,13 +65,8 @@ public class HubEventService {
                     scenarioAction
             );
 
-            try {
-                hubRouterClient.handleDeviceAction(request);
-                log.debug("Действие отправлено: {}", request);
-            } catch (StatusRuntimeException e) {
-                log.error("Ошибка gRPC при отправке действия {} для сценария '{}': {}",
-                        scenarioAction.getAction().getId(), scenarioName, e.getStatus(), e);
-            }
+            hubRouterClient.handleDeviceAction(request);
+            log.debug("Действие отправлено: {}", request);
         }
     }
 }

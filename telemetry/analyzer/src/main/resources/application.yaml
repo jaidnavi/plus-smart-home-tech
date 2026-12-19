@@ -10,6 +10,7 @@ kafka:
       client-id: snapshot-consumer-1
       value-deserializer: ru.yandex.practicum.serializer.SensorsSnapshotDeserializer
       auto-commit: false
+      auto-offset-reset: earliest
     hub-consumer:
       attempt-timeout: '100'
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
@@ -17,6 +18,7 @@ kafka:
       value-deserializer: ru.yandex.practicum.serializer.HubEventDeserializer
       group-id: hub-analyzer-group-v3
       auto-commit: false
+      auto-offset-reset: earliest
 spring:
   datasource:
     driverClassName: org.postgresql.Driver
